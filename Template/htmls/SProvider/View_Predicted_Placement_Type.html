@@ -1,0 +1,99 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+
+
+		<style>
+			body {background-color:#000000;}
+			.container-fluid {padding:50px;}
+			.container{background-color:white;padding:50px;   }
+			#title{font-family: 'Fredoka One', cursive;
+}
+			.text-uppercase{
+			font-family: 'Righteous', cursive;
+
+			}
+			.tweettext{
+
+    border: 2px solid yellowgreen;
+    width: 1104px;
+    height: 442px;
+    overflow: scroll;
+    background-color:;
+}
+		.style1 {
+	color: #FF0000;
+	font-weight: bold;
+}
+.style12 {color: #FFFF00; font-weight: bold; }
+        </style>
+
+	<body>
+	<div class="container-fluid">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-md-5">
+ 					<form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset>
+							<p class="text-uppercase pull-center style1">View Prediction Of Student Placement Status !!! </p>
+                            <hr>
+                            <div class="tweettext">
+                               <table border="5" bordercolor="#FF00FF">
+
+                                   <tr>
+
+                                       <td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">IQ</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Prev Sem Result</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">CGPA</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Academic Performance</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Internship</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Extra Curricular</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Communication</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Projects</span></div></td>
+<td bgcolor="#FF0000"><div align="center" class="style12"><span class="style8 style6">Prediction</span></div></td>
+
+                      </tr>
+                            {% for object in list_objects %}
+                      <tr>
+
+                          <td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.IQ}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Prev_Sem_Result}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.CGPA}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Academic_Performance}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Internship_Experience}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Extra_Curricular_Score}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Communication_Skills}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{{object.Projects_Completed}}</td>
+<td bgcolor="#FFFFFF" style="color:red; font-size:16px; font-family:fantasy" >{% if object.Prediction == 'Yes' %}PLACED{% elif object.Prediction == 'No' %}NOT PLACED{% else %}{{object.Prediction}}{% endif %}</td>
+
+                        </tr>
+
+                                        {% endfor %}
+                      </table>
+
+                            </div>
+
+
+
+
+						</fieldset>
+					</form>
+				</div>
+
+				<div class="col-md-2">
+					<!-------null------>
+				</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    <tr>
